@@ -1,0 +1,34 @@
+DESICl.observables=['gg','kg','tg']
+DESICl.bin_index=[1,2,3,4]
+
+DESICl.use_mapar=False
+DESICl.nonzero_offdiag_cov=True
+DESICl.data_directory=data.path['data']
+DESICl.init_data_file='DESICl/clgg_clkg_cltg_cov_dndz_4sky.h5'
+DESICl.cross_diag_cov_file='DESICl/cross_cov_clgg_clkg_cltg_4sky_swift.h5'
+DESICl.mapar_public_file='DESICl/bgs+lrg_cross_pr4+dr6.json'
+DESICl.gg_noDES_file='DESICl/DESI_gg_remesure_fid.json'
+#DESICl.gg_noDES_file='DESICl/bgs+lrg_cross_pr4+dr6.json'
+DESICl.tg_file='DESICl/cross_lrg_pr4tt.json'
+
+DESICl.sky_cut = 'noDES' 
+#'noDES'
+
+DESICl.nonlinear=False
+DESICl.mg=False
+DESICl.fftlog_path="/Users/zhiyulu/Documents/Science/Cosmology_packages/LSS/swiftcl-main/" 
+
+DESICl.include_smu=True
+DESICl.use_swift = True
+DESICl.rsd = True
+
+DESICl.gg_min = [79, 79, 79, 79]
+DESICl.gg_max = [124, 178, 243, 243]
+DESICl.kg_min = [20, 20, 20, 20]
+DESICl.kg_max = [178, 178, 243, 243]
+DESICl.tg_min = [20, 20, 20, 20]
+DESICl.tg_max = [178, 178, 178, 178]
+
+
+
+

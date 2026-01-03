@@ -1,0 +1,34 @@
+DESIcross.observables=['gg','kg','tg']
+DESIcross.bin_index=[1,2,3,4]
+
+DESIcross.use_mapar=False
+DESIcross.nonzero_offdiag_cov=True
+DESIcross.data_directory=data.path['data']
+DESIcross.init_data_file='DESIcross/clgg_clkg_cltg_cov_dndz_4sky.h5'
+DESIcross.cross_diag_cov_file='DESIcross/cross_cov_clgg_clkg_cltg_4sky_swift.h5'
+DESIcross.mapar_public_file='DESIcross/bgs+lrg_cross_pr4+dr6.json'
+DESIcross.gg_noDES_file='DESIcross/DESI_gg_remesure_fid.json'
+#DESIcross.gg_noDES_file='DESIcross/bgs+lrg_cross_pr4+dr6.json'
+DESIcross.tg_file='DESIcross/cross_lrg_pr4tt.json'
+
+DESIcross.sky_cut = 'noDES' 
+#'noDES'
+
+DESIcross.nonlinear=False
+DESIcross.mg=False
+DESIcross.fftlog_path="/Users/zhiyulu/Documents/Science/Cosmology_packages/LSS/swiftcl-main/" 
+
+DESIcross.include_smu=True
+DESIcross.use_swift = True
+DESIcross.rsd = True
+
+DESIcross.gg_min = [79, 79, 79, 79]
+DESIcross.gg_max = [124, 178, 243, 243]
+DESIcross.kg_min = [20, 20, 20, 20]
+DESIcross.kg_max = [178, 178, 243, 243]
+DESIcross.tg_min = [20, 20, 20, 20]
+DESIcross.tg_max = [178, 178, 178, 178]
+
+
+
+

@@ -1,0 +1,105 @@
+#------Experiments to test (separated with commas)-----
+# To see all the available ones, please look in the
+# montepython/likelihoods folder. Every folder there is a valid likelihood to
+# test.
+data.experiments=['DESICl','cosmo_gauss_prior']
+data.over_sampling=[1, 5]
+
+
+#------ Parameter list -------
+# data.parameters[class name] = [mean, min, max, 1-sigma, scale, role]
+# - if min max irrelevant, put to -1 or None (if you want a boundary of -1, use -1.0)
+# - if fixed, put 1-sigma to 0
+# - if scale irrelevant, put to 1, otherwise to the appropriate factor
+# - role is either 'cosmo', 'nuisance' or 'derived'
+
+
+# Cosmological parameters list
+data.parameters['omega_cdm'] = [0.120,  0.09,  0.15,  0.01,  1, 'cosmo']
+data.parameters['ln10^{10}A_s'] = [ 3.044,   2.,   3.4,   0.05,  1, 'cosmo']
+
+
+data.parameters['b1_LRGz1']    = [ 2,  1.,  3.,  0.05,  1, 'nuisance']
+data.parameters['b1_LRGz2']    = [ 2,  1.,  3.,  0.05,  1, 'nuisance']
+data.parameters['b1_LRGz3']    = [ 2,  1.,  3.,  0.05,  1, 'nuisance']
+data.parameters['b1_LRGz4']    = [ 2,  1.,  3.,  0.05,  1, 'nuisance']
+
+data.parameters['smag_LRGz1']    = [ 1,  0.5,  1.5,  0.01,  1, 'nuisance']
+data.parameters['smag_LRGz2']    = [ 1,  0.5,  1.5,  0.01,  1, 'nuisance']
+data.parameters['smag_LRGz3']    = [ 1,  0.5,  1.5,  0.01,  1, 'nuisance']
+data.parameters['smag_LRGz4']    = [ 1,  0.5,  1.5,  0.01,  1, 'nuisance']
+
+data.parameters['sn_LRGz1']    = [ 4.07,  1.,  5.,  0.01,  1e-6, 'nuisance']
+data.parameters['sn_LRGz2']    = [ 2.25,  1.,  5.,  0.01,  1e-6, 'nuisance']
+data.parameters['sn_LRGz3']    = [ 2.05,  1.,  5.,  0.01,  1e-6, 'nuisance']
+data.parameters['sn_LRGz4']    = [ 2.25,  1.,  5.,  0.01,  1e-6, 'nuisance']
+
+data.parameters['Akg']    = [ 1,  None,  None,  0.,  1, 'nuisance']
+data.parameters['Atg']    = [ 1,  None,  None,  0.,  1, 'nuisance']
+
+
+# Derived parameter list
+
+data.parameters['Omega_m']           = [0, None, None, 0,    1, 'derived']
+data.parameters['sigma8']       = [0, None, None, 0,    1, 'derived']
+
+
+
+# CLASS parameters
+data.cosmo_arguments['sBBN file'] = data.path['cosmo']+'/external/bbn/sBBN_2017.dat'
+data.cosmo_arguments['n_s'] = 0.9649
+data.cosmo_arguments['omega_b'] = 0.02236
+data.cosmo_arguments['k_pivot'] = 0.05
+data.cosmo_arguments['N_ur'] = 2.0328
+data.cosmo_arguments['N_ncdm'] = 1
+data.cosmo_arguments['m_ncdm'] = 0.06
+data.cosmo_arguments['T_ncdm'] = 0.71611
+data.cosmo_arguments['l_max_scalars'] = 2500
+data.cosmo_arguments['non_linear'] = 'halofit'
+data.cosmo_arguments['lensing'] = 'y'
+
+# These two are required to get sigma8 as a derived parameter
+# (class must compute the P(k) until sufficient k)
+data.cosmo_arguments['output'] = 'tCl,pCl,lCl,mPk'
+data.cosmo_arguments['P_k_max_h/Mpc'] = 10.
+data.cosmo_arguments['z_max_pk'] = 5.
+
+
+# priors
+cosmo_gauss_prior.use_nuisance=['smag_LRGz1','smag_LRGz2','smag_LRGz3','smag_LRGz4','sn_LRGz1','sn_LRGz2','sn_LRGz3','sn_LRGz4']
+cosmo_gauss_prior.bias_mean=[1,1,1,1,4.07*1e-6,2.25*1e-6,2.05*1e-6,2.25*1e-6]
+cosmo_gauss_prior.bias_sigma=[0.1,0.1,0.1,0.1,1.221*1e-6,0.675*1e-6,0.615*1e-6,0.675*1e-6]
+
+# set DESICl
+DESICl.use_mapar=False
+DESICl.use_mapar_data = True
+DESICl.use_mapar_obs = True
+DESICl.use_swift = True
+
+DESICl.use_nuisance=['smag_LRGz1','b1_LRGz1','smag_LRGz2','b1_LRGz2','smag_LRGz3','b1_LRGz3','smag_LRGz4','b1_LRGz4','sn_LRGz1','sn_LRGz2','sn_LRGz3','sn_LRGz4','Akg','Atg']
+DESICl.nonlinear=True
+DESICl.nonzero_offdiag_cov=True
+DESICl.observables=['gg','kg','tg']
+DESICl.bin_index=[1,2,3,4]
+DESICl.gg_min = [20,20,20,20]
+DESICl.gg_max = [124,178,243,243]
+DESICl.kg_min = [20,20,20,20]
+DESICl.kg_max = [178,178,243,243]
+DESICl.tg_min = [20,20,20,20]
+DESICl.tg_max = [178,178,178,178]
+
+
+DESICl.modify_gravity = False
+
+
+
+#------ Mcmc parameters ----
+# Number of steps taken, by default (overwritten by the -N command)
+data.N=10
+# Number of accepted steps before writing to file the chain. Larger means less
+# access to disc, but this is not so much time consuming.
+data.write_step=5
+
+data.fix_cosmo=False
+
+data.cosmo_arguments.update({'N_ur': 2.0328, 'N_ncdm': 1, 'm_ncdm': 0.06, 'T_ncdm': 0.71611, 'k_pivot': 0.05, 'output': 'mPk tCl lCl pCl', 'P_k_max_h/Mpc': 20.0, 'lensing': 'yes', 'l_max_scalars': 2508, 'z_max_pk': 5.})
