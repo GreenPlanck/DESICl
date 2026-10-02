@@ -112,6 +112,8 @@ class montepython_ISW:
             # # eq4.14b of 2411.12026; see also 2407.11968 eq 31; 1606.05339 eq27
             Sigma = lambda z: 1/iMstar2(z)*(1+(ialphaM(z)+1/2*ialphaB(z))*(ialphaM(z)+ialphaB(z))/ics2num(z)) 
 
+            self.sigma_arr = Sigma(self.n[:,0])
+
             # scale_independent_growth_factor is incorrect in the mg case
             self.D_c_class = np.mean(self.D_k_class[:,np.where((self.k>=1e-2)&(self.k<=1e-1))[0]],axis=1) 
             self.D_k_class = np.einsum('i,ij->ij',self.D_c_class,np.ones_like(self.D_k_class))
@@ -140,7 +142,7 @@ class montepython_ISW:
     def get_cltg(self,**kwargs):
         theory_cltg = self.swift_tg.C_l(n1=jnp.array(self.n), n2=jnp.array(self.n), 
                                 chis1=self.chis_class, chis2=self.chis_class, 
-                                D1=self.D_c_class, D2 =self.D_k_class, 
+                                D1=self.D_c_class*self.sigma_arr, D2 =self.D_k_class, 
                                P=self.P_lin_class, H1=self.H_class, H2=self.H_class, 
                                 H0=self.H0, O_m=self.Om0,b_g2=kwargs['bg'],
                          f1=self.ft_class,f2=self.f_class)*kwargs['Atg']
@@ -172,7 +174,7 @@ class montepython_ISW:
     def get_clkg(self,**kwargs):
         theory_clkg = self.swift_kg.C_l(n1=jnp.array(self.n), n2=jnp.array(self.n), 
                                 chis1=self.chis_class, chis2=self.chis_class, 
-                                D1=self.D_k_class, D2 =self.D_k_class, 
+                                D1=self.D_k_class*self.sigma_arr, D2 =self.D_k_class, 
                                P=self.P_class, H1=self.H_class, H2=self.H_class, 
                                 H0=self.H0, O_m=self.Om0,b_g2=kwargs['bg'],C_g2 = (5*kwargs['smu']-2),
                          f1=self.f_class,f2=self.f_class)*kwargs['Akg']
